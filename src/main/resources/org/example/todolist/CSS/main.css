@@ -1,0 +1,118 @@
+/* Estilo General del Fondo */
+.root {
+    -fx-background-color: #f4f7f6;
+    -fx-font-family: "Segoe UI", Helvetica, Arial, sans-serif;
+}
+
+.top-panel {
+    -fx-background-color: white;
+    -fx-padding: 20;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 10, 0, 0, 5);
+}
+
+
+/* Títulos y Etiquetas */
+.label {
+    -fx-text-fill: #2c3e50;
+    -fx-font-weight: bold;
+}
+
+#lblBienvenida {
+    -fx-font-size: 18px;
+    -fx-text-fill: #2980b9;
+    -fx-padding: 0 0 20 0;
+}
+
+/* Campos de Texto y ComboBox */
+.text-field, .combo-box, .date-picker, .spinner {
+    -fx-background-radius: 5;
+    -fx-border-radius: 5;
+    -fx-border-color: #bdc3c7;
+    -fx-background-color: white;
+    -fx-padding: 5;
+}
+
+.text-field:focused, .combo-box:focused{
+    -fx-border-color: #3498db;
+    -fx-border-width: 2;
+}
+
+/* Botones Modernos */
+.button {
+    -fx-cursor: hand;
+    -fx-background-radius: 5;
+    -fx-font-weight: bold;
+    -fx-transition: 0.3s;
+    -fx-padding: 8 15;
+}
+
+/* Colores específicos para botones */
+
+.btn-guardar {
+    -fx-background-color: #27ae60;
+    -fx-text-fill: white;
+}
+.btn-guardar:hover { -fx-background-color: #2ecc71; }
+
+.btn-exportar {
+    -fx-background-color: #3498db;
+    -fx-text-fill: white;
+}
+.btn-exportar:hover { -fx-background-color: #2980b9; }
+
+.btn-borrar {
+    -fx-background-color: #e74c3c;
+    -fx-text-fill: white;
+}
+
+/* Tabla de Datos */
+.table-view {
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-border-color: #e4e7ed;
+}
+
+.table-view .column-header {
+    -fx-background-color: #f5f7fa;
+    -fx-border-color: #e4e7ed;
+    -fx-border-width: 0 0 1 0;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #909399;
+    -fx-font-size: 13px;
+}
+
+.table-view .table-row-cell:selected {
+    -fx-background-color: #e8f0fe;
+    -fx-background-insets: 0;
+}
+/* Las "Pastillas" de las categorías (Tags) */
+.etiqueta-pastilla {
+    -fx-background-color: #34495e;
+    -fx-text-fill: white;
+    -fx-background-radius: 15;
+    -fx-padding: 2 10;
+    -fx-font-size: 11px;
+}
+
+/* Estilo para el Login */
+#panelLogin {
+    -fx-background-color: white;
+    -fx-padding: 50;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 0);
+    -fx-background-radius: 20;
+}
+
+.chart {
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-padding: 10;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 5, 0, 0, 0);
+}
+
+.progress-indicator {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}

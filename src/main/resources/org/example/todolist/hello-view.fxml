@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.VBox?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.Spinner?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.control.ProgressIndicator?>
+<StackPane xmlns:fx="http://javafx.com/fxml" fx:controller="org.example.todolist.ToDoController"
+           stylesheets="@CSS/main.css">
+    <padding>
+        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0"/>
+    </padding>
+
+    <BorderPane fx:id="panelDashboard" visible="false">
+        <top>
+            <VBox spacing="2" styleClass="top-panel" style="-fx-padding: 8">
+
+                <Label fx:id="lblBienvenida" text="Usuario: " style="-fx-font-size: 13px;" />
+                <VBox alignment="CENTER" spacing="5">
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+
+                        <HBox alignment="CENTER_LEFT" spacing="4">
+                            <Label text="Nombre" style="-fx-font-size: 12px;"/>
+                            <TextField fx:id="txtNombre" prefWidth="100" prefHeight="25"/>
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT" spacing="4">
+                            <Label text="Descripción" style="-fx-font-size: 12px;"/>
+                            <TextField fx:id="txtDescripcion" prefWidth="160" prefHeight="25"/>
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT" spacing="4">
+                            <Label text="Estado" style="-fx-font-size: 12px;"/>
+                            <ComboBox fx:id="comboStatus" prefWidth="130" prefHeight="25"/>
+                        </HBox>
+                    </HBox>
+
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <HBox alignment="CENTER_LEFT" spacing="4">
+                            <Label text="Creación" prefWidth="50" style="-fx-font-size: 12px;"/>
+                            <DatePicker fx:id="dateCrea" prefWidth="120" prefHeight="25"/>
+                            <Spinner fx:id="spnCreaH" prefWidth="70" prefHeight="25"/>
+                            <Label text=":" />
+                            <Spinner fx:id="spnCreaM" prefWidth="70" prefHeight="25"/>
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT" spacing="4">
+                            <Label text="Vencimiento" prefWidth="80" />
+                            <DatePicker fx:id="dateVen" prefWidth="120" prefHeight="25"/>
+                            <Spinner fx:id="spnVenH" prefWidth="70" prefHeight="25"/>
+                            <Label text=":" />
+                            <Spinner fx:id="spnVenM" prefWidth="70" prefHeight="25"/>
+                        </HBox>
+                    </HBox>
+
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <HBox alignment="CENTER_LEFT" spacing="4">
+                            <TextField fx:id="txtNuevaEtiqueta" promptText="Nueva categoría" prefWidth="100" prefHeight="25"/>
+                            <Button text="+" onAction="#agregarEtiquetaVisual" styleClass="btn-guardar"/>
+                            <FlowPane fx:id="panelEtiquetas" hgap="4" vgap="4" prefHeight="25"/>
+                        </HBox>
+
+                        <HBox spacing="8" alignment="BOTTOM_RIGHT">
+                            <Button text="Guardar" onAction="#handleSave" styleClass="btn-guardar" prefHeight="25"/>
+                            <Button text="Actualizar" onAction="#handleUpdate" styleClass="btn-exportar" prefHeight="25"/>
+                            <Button text="Borrar" onAction="#handleDelete" styleClass="btn-borrar" prefHeight="25"/>
+                        </HBox>
+                    </HBox>
+                </VBox>
+            </VBox>
+        </top>
+
+        <center>
+            <VBox spacing="8" style="-fx-padding: 8;">
+                <HBox spacing="8" alignment="CENTER_LEFT">
+                    <Label text="Buscar:" style="-fx-font-size: 12px;"/>
+                    <TextField fx:id="txtBuscador" promptText="Nombre o descripción" prefWidth="200" prefHeight="25"/>
+                    <Label text="Categoría:" style="-fx-font-size: 12px;"/>
+                    <ComboBox fx:id="comboFiltroCategoria" prefWidth="130" prefHeight="25"/>
+                </HBox>
+
+                <HBox spacing="10" VBox.vgrow="ALWAYS" HBox.hgrow="ALWAYS">
+                    <TableView fx:id="TablaTareas" HBox.hgrow="ALWAYS" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="colId" text="ID" prefWidth="80"/>
+                            <TableColumn fx:id="colNombre" text="Nombre" prefWidth="160"/>
+                            <TableColumn fx:id="colDesc" text="Descripción" prefWidth="220"/>
+                            <TableColumn fx:id="colStatus" text="Status" prefWidth="120"/>
+                            <TableColumn fx:id="colFechaCrea" text="Fecha Creación" prefWidth="160"/>
+                            <TableColumn fx:id="colFechaVen" text="Vencimiento" prefWidth="160"/>
+                            <TableColumn fx:id="colCategoria" text="Categorías" prefWidth="170"/>
+                        </columns>
+                    </TableView>
+
+                    <VBox spacing="6" alignment="TOP_CENTER" prefWidth="280">
+                        <Label text="Filtrar estadísticas por:" style="-fx-font-weight: bold; -fx-font-size: 12px;"/>
+                        <ComboBox fx:id="comboPeriodo" prefWidth="150" promptText="Seleccionar periodo"/>
+                        <PieChart fx:id="chartCompletadas" minWidth="260" minHeight="220" prefHeight="220" title="Estado de tareas"/>
+                        <BarChart fx:id="chartCategorias" title="Tareas por categoría" minWidth="260" minHeight="220" prefHeight="220">
+                            <xAxis><CategoryAxis label="Categorías"/></xAxis>
+                            <yAxis><NumberAxis label="Cantidad" tickUnit="1"/></yAxis>
+                        </BarChart>
+                    </VBox>
+                </HBox>
+            </VBox>
+        </center>
+
+        <bottom>
+            <HBox alignment="CENTER" spacing="15" style="-fx-padding: 8;">
+                <Button text="Exportar PDF" onAction="#exportarPdf" styleClass="btn-exportar" prefHeight="25"/>
+                <Button text="Exportar Excel" onAction="#exportarExcel" styleClass="btn-exportar" prefHeight="25"/>
+            </HBox>
+        </bottom>
+    </BorderPane>
+
+    <VBox fx:id="panelLogin" alignment="CENTER" spacing="15">
+        <Label text="TO DO LIST" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+
+        <HBox alignment="CENTER" spacing="30">
+            <Label text="Usuario:" />
+            <TextField fx:id="txtUser" prefWidth="180" prefHeight="28"/>
+        </HBox>
+        <HBox alignment="CENTER" spacing="10">
+            <Label text="Contraseña:" />
+            <PasswordField fx:id="txtPassword" prefWidth="180" prefHeight="28"/>
+        </HBox>
+        <Button fx:id="btnLogin" text="Iniciar Sesión" onAction="#handleLogin" prefHeight="30"/>
+        <HBox alignment="CENTER" spacing="10">
+        <ProgressIndicator fx:id="progressLogin" prefWidth="25" prefHeight="25" visible="false" styleClass="progress-indicator"/>
+        <Label fx:id="lblMensaje" />
+        </HBox>
+    </VBox>
+
+</StackPane>
